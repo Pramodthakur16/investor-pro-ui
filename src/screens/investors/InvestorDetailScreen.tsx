@@ -29,7 +29,15 @@ export const InvestorDetailScreen = () => {
   const { data, isLoading, isError } = useInvestorDetail(investorId);
   const currencyMode = useAppSelector((state) => state.auth.currencyMode);
 
-  if (isLoading || !data) {
+  if (isError) {
+    return (
+      <View style={styles.centerContainer}>
+        <AppText color="negative">Failed to load investor details</AppText>
+      </View>
+    );
+  }
+
+  if (isLoading) {
     return (
       <View style={styles.centerContainer}>
         <ActivityIndicator size="large" color={Colors.accent.gold} />
@@ -37,10 +45,10 @@ export const InvestorDetailScreen = () => {
     );
   }
 
-  if (isError) {
+  if (!data) {
     return (
       <View style={styles.centerContainer}>
-        <AppText color="negative">Failed to load investor details</AppText>
+        <AppText color="secondary">Investor details unavailable</AppText>
       </View>
     );
   }

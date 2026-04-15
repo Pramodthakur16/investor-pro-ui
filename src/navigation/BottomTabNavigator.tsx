@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomTabParamList } from '@types_/navigation.types';
 import { Colors } from '@theme';
 
@@ -45,6 +46,8 @@ const styles = StyleSheet.create({
 });
 
 export const BottomTabNavigator = () => {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -53,12 +56,12 @@ export const BottomTabNavigator = () => {
         tabBarStyle: {
           backgroundColor: Colors.background.primary,
           borderTopColor: Colors.border.subtle,
-          height: 80, 
-          paddingBottom: 20, 
-          paddingTop: 10,
+          height: 62 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 8),
+          paddingTop: 8,
         },
         tabBarItemStyle: {
-          paddingVertical: 4,
+          paddingVertical: 2,
         },
         tabBarActiveTintColor: Colors.accent.gold,
         tabBarInactiveTintColor: Colors.text.secondary,
